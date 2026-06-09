@@ -34,6 +34,14 @@ final class TestController extends AbstractController
         return new Response('<html><body>On est le '.$date.' et il est '.$heure.' </body></html>');
     }
 
+    #[Route('/exercice3', name: 'app_test')]
+    public function exerci3(): Response
+    {
+        return $this->render('test/exercice3.html.twig');
+            
+        return new Response('<html><body>'.$date.'</body></html>');
+    }
+
     #[Route('/ma-page-de-traitement', name: 'taritement')]
     public function tarite(): Response
     {
