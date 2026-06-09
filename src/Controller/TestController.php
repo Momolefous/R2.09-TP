@@ -12,7 +12,7 @@ use \pdo;
 final class TestController extends AbstractController
 {
     
-    #[Route('/', name: 'app_test')]
+    #[Route('/', name: 'app_terest')]
     public function index(): Response
     {
         $date = date("d-m-Y"); 
@@ -27,6 +27,9 @@ final class TestController extends AbstractController
     }
 
     #[Route('/hd', name: 'heure')]
+
+
+
     public function test(): Response
     {
         $date = date("d-m-Y"); 
@@ -58,5 +61,29 @@ final class TestController extends AbstractController
             'fname' => $fname,
             'message' => $message
         ]);
-    }   
+    }  
+    
+        #[Route('/testbd', name: 'heure')]
+    public function testbd(): Response
+    {
+      try{
+$bd=new PDO("mysql:host=database:3306;dbname=R209_db","root","root") ;
+$bd->exec('SET NAMES utf8') ;
+}
+catch (Exception $e){
+die("Erreur : Connexion impossible") ;
+}
+$sql="SELECT * FROM Connexion WHERE Password='Momo'" ;
+$req=$bd->prepare($sql) ; // étape 1 : Préparation
+$req->execute() ; // étape 2 : Exécution
+$lesEnreg=$req->fetchall() ; // étape 3 :Récupération
+$req->closeCursor() ; // étape 4 : Destruction
+$languages = array();
+foreach($lesEnreg as $r) {
+    $login=$r['Login'];
+    $mdp=$r['Password'];
+}
+        return new Response($mdp);
+    
+    }
 }

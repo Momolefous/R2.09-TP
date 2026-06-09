@@ -7,8 +7,40 @@
     .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
     .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
 </style>
-
+<!--
 <h3>Exercice 3</h3>
+    <form action="/une-page-secrete" id="logMo" method="post">
+  <ul>
+    <li>
+      <label for="login">Login:</label>
+      <input type="text" id="login" name="user_login" />   <!--id = javascite / name php = --> 
+    <!--
+    </li>
+    <li>
+      <label for="Family name">Password</label>
+      <input type="text" id="fname" name="user_password" />
+    </li>
+    <button type='submit' id="logMo" name='btn'>Go</button/>
+    </form>
+    -->
+<?php
+try{
+$bd=new PDO("phpmyadmin:host=database:8081;dbname=R209_db","root","root") ;
+$bd->exec('SET NAMES utf8') ;
+}
+catch (Exception $e){
+die("Erreur : Connexion impossible") ;
+}
+$sql="SELECT * FROM Connexion" ;
+$req=$bd->prepare($sql) ; // étape 1 : Préparation
+$req->execute() ; // étape 2 : Exécution
+$lesEnreg=$req->fetchall() ; // étape 3 :Récupération
+$req->closeCursor() ; // étape 4 : Destruction
+echo "<pres>" ;
+print_r ($lesEnreg) ;
+echo "</pres>" ;
+?>
+
 <br></br>
 
 

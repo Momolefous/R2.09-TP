@@ -3,6 +3,8 @@
 {% block title %}Hello TestController!{% endblock %}
 
 {% block body %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <style>
     .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
     .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
@@ -27,13 +29,16 @@
       <textarea id="msg" name="user_message"></textarea>
     </li>
     <button type='submit' name='btn'>Go</button/>
+    </form>
 
 
  <br></br>   
-
+<form>
 <button id="Boutton_age">Calculer mon âge</button>
 <p id="id_Age"></p>
+</form>
 
+<form>
 <script>
     // le bouton
     document.getElementById('Boutton_age').addEventListener('click', function() {
@@ -59,10 +64,10 @@
         document.getElementById('id_Age').textContent = "vou avez " + age + " ans.";
     });
 </script>
+</form>
 
 
-
-
+<form>
 <p id="monParagraphe">texte avec un secret.</p>
 
 <script>
@@ -82,10 +87,10 @@
         paragraphe.style.color = "";
     });
 </script>
-
+</form>
 <br></br>
 
-
+<form>
 <head>
     <meta charset="UTF-8">
     <title>Liste </title>
@@ -136,15 +141,16 @@
         }
     }
 </script>
-
+</form>
 
 <br></br>
 <br>-----------------------------------------------------------------------------------------------------------------------</br>
+<form>
 <button id="btnAge">Calculer mon âge</button>
 <p id="id_Age"></p>
 
 <!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
 <script>
 $(document).ready(function() {
     $("#btnAge").click(function() {
@@ -226,5 +232,5 @@ $(document).ready(function() {
     </div>
 </div>
 
-
+<form>
 {% endblock %}
