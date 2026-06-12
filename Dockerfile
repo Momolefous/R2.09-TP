@@ -13,6 +13,10 @@ zip \
 unzip \
 libzip-dev \
 libicu-dev \
+&& docker-php-ext-install intl \
+&& apt-get install -y locales \
+&& sed -i '/fr_FR.UTF-8/s/^# //g' /etc/locale.gen \
+&& locale-gen \
 && rm -rf /var/lib/apt/lists/*
 # Installation des extensions PHP
 RUN docker-php-ext-install \
